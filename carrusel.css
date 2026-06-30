@@ -1,125 +1,164 @@
-/* Contenedor principal */
-.cue-carrusel {
-    width: 100%;
-    max-width: 800px;
-    margin: 40px auto;
-    border-radius: 15px;
-    padding: 20px;
-    box-sizing: border-box;
+/* Contenedor de seguridad para esquivar a Astra */
+.contenedor-limpio-astra {
+  width: 100%;
+  clear: both;
+  display: block;
 }
 
-/* Cada slide */
-.cue-slide {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: center;
-    cursor: pointer;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    border-radius: 12px;
-    overflow: hidden;
-    background: #ffffff; /* Fondo uniforme */
-    padding: 15px;
-    height: 100%; /* Asegura altura consistente */
-    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+/* Contenedor principal del carrusel */
+.swiper-container.cue-carrusel {
+  width: 100% !important;
+  max-width: 1140px; /* Ancho ideal para 3 columnas de posts estándar */
+  position: relative;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Estructura interna de Swiper */
+.swiper-wrapper {
+  display: flex !important;
+}
+
+/* Cada Post (Slide) - Modificado para que no se corten */
+.swiper-slide.cue-slide {
+  height: auto !important;
+  flex-shrink: 0;
+  width: 100%; /* Deja que Swiper maneje el ancho desde JS */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.cue-slide a {
+  display: block;
+  width: 100%;
+  text-decoration: none;
 }
 
 /* Imagen */
 .cue-slide img {
-    max-width: 100%;
-    height: 200px;
-    object-fit: cover;
-    border-radius: 12px;
-    margin-bottom: 15px;
+  width: 100%;
+  max-width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 15px;
 }
 
 /* Título */
 .cue-slide h3 {
-    color: #000000;
-    font-family: 'Roboto', sans-serif !important;
-    text-align: left;
-    font-weight: 600;
-    font-size: 1.2rem;
-    margin-bottom: 10px;
+  color: #000000;
+  font-family: "Roboto", sans-serif !important;
+  text-align: left;
+  font-weight: 600;
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  text-decoration: none;
+}
+
+/* Fecha */
+.cue-fecha {
+  color: #62ac1c;
+  font-weight: bold;
 }
 
 /* Descripción */
 .cue-meta-desc {
-    font-size: 0.95rem;
-    color: #000000;
-    line-height: 1.4;
-    min-height: 100px; /* Altura mínima para evitar saltos */
-    display: flex;
-    align-items: left;
-    justify-content: center;
-    text-align: left !important;
-    max-height: 60px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    display: -webkit-box;
-    -webkit-line-clamp: 5;
-    line-clamp: 5;
-    -webkit-box-orient: vertical;
+  font-size: 0.95rem;
+  color: #000000;
+  line-height: 1.4;
+  min-height: 100px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  text-align: left !important;
+  max-height: 60px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+  -webkit-box-orient: vertical;
+  text-decoration: none;
 }
 
 /* Hover */
 .cue-slide:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
 }
 
-/* Swiper navigation */
+/* Flechas de navegación - Corregidas para que se vean */
 .swiper-button-next,
 .swiper-button-prev {
-    color: #60A02B;
-    width: 40px;
-    height: 40px;
-    display: none !important;
+  color: #60a02b !important;
+  width: 40px;
+  height: 40px;
+  z-index: 10;
+  top: 50%;
+  transform: translateY(-50%);
+  display: none !important;
+}
+
+.swiper-button-prev {
+  left: 5px !important; /* Ajustadas dentro del padding del contenedor */
+}
+
+.swiper-button-next {
+  right: 5px !important;
+}
+
+/* Paginación inferior */
+.swiper-pagination {
+  position: relative !important;
+  margin-top: 20px;
 }
 
 .swiper-pagination-bullet {
-    background: #60A02B;
-    opacity: 0.7;
-    transition: opacity 0.3s;
+  background: #60a02b;
+  opacity: 0.7;
+  transition: opacity 0.3s;
 }
 
 .swiper-pagination-bullet-active {
-    opacity: 1;
+  opacity: 1;
 }
 
-.swiper-slide {
-    height: auto !important;
-    flex-shrink: 0;
-    width: 335px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
+/* Ajustes Móvil */
+@media (max-width: 768px) {
+  .swiper-container.cue-carrusel {
+    margin: 16px auto;
+    padding: 20px 10px; /* Menos espacio lateral en móvil */
+  }
+  
+  .swiper-button-next,
+  .swiper-button-prev {
+    display: none !important; /* Escondemos flechas en móvil, se usa el dedo */
+  }
+  
+  .cue-slide img {
+    height: 160px;
+    margin-bottom: 12px;
+  }
 
-.swiper-wrapper {
-    display: flex !important;
-}
+  .cue-slide h3 {
+    font-size: 1.05rem;
+    line-height: 1.25;
+    margin-bottom: 8px;
+  }
 
-.swiper-container {
-    width: 100%;
-    max-width: 800px;
-    margin: 40px auto;
-    overflow: hidden; /* muy importante */
+  .cue-meta-desc {
+    font-size: 0.95rem;
+    min-height: 0;
+    max-height: none;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+  }
 }
-
-.cue-slide h3,
-.cue-slide a,
-.cue-meta-desc {
-    text-decoration: none;
-}
-
-.swiper-pagination {
-  position: relative !important;
-}
-
-.cue-fecha{
-    color: #62ac1c;
-    font-weight: bold;
-}
-
-    
